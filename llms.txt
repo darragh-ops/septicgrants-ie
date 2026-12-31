@@ -1,0 +1,46 @@
+# septicgrants.ie
+
+> septicgrants.ie is an independent Irish guide to septic tank grants (grants for domestic waste water treatment systems, DWWTS) in the Republic of Ireland. It explains the three 2026 grant routes, typical replacement costs, and what to do after a failed council inspection, with a free eligibility checker and local installer matching. It is not affiliated with the EPA, the Department of Housing, Local Government and Heritage, or any local authority. Your council decides the grant.
+
+## Key facts (2026)
+
+- Where a grant is awarded, it pays 85% of the approved cost, up to €12,000, on all three schemes. The maximum rose from €5,000 on 1 January 2024.
+- Route 1, National Inspection Plan: the system fails a council inspection and an Advisory Notice is issued. No minimum spend. Claim form: DWWTS NIP (a), within six months of completion. Works started before the Advisory Notice is issued are not eligible.
+- Route 2, Areas for Action: a letter of potential eligibility from the River Basin Management Service (formerly LAWPRO) or the local authority. Minimum spend €750. Apply on DWWTS AfA (a); claim on DWWTS AfA (b). Do not start work before written council approval. S.I. No. 452 of 2026 (signed 20 August 2026) amended the Areas for Action grant regulations.
+- Route 3, High Status Objective Catchment Areas (Blue Dot areas): the house is in a Blue Dot area and the council confirms you can apply. Minimum spend €750. Apply on DWWTS HSOCA (a); claim on DWWTS HSOCA (b).
+- A defective tank on its own does not qualify. Routine maintenance, servicing and de-sludging do not qualify.
+- Registration is a legal duty: €50 at protectourwater.ie.
+- EPA 2025 inspections: local authorities completed 1,466 inspections under the National Inspection Plan in 2025, and 59% (863) of systems failed. Donegal: 126 inspections, 67% failed.
+
+## Main pages
+
+- [Home: septic tank grants in Ireland and eligibility checker](https://septicgrants.ie/): overview of the three routes, costs, counties and FAQs. Checker at https://septicgrants.ie/#checker
+- [Guides index](https://septicgrants.ie/guides/)
+
+## Guides
+
+- [Failed a Septic Tank Inspection in Ireland? What Your Advisory Notice Means, the Deadline, and How the Grant Works](https://septicgrants.ie/guides/failed-septic-tank-inspection-advisory-notice/)
+- [Septic Tank Replacement Cost in Ireland: What Drives the Price, Slow-Ground Options, and What the Grant Pays](https://septicgrants.ie/guides/septic-tank-replacement-cost-ireland/)
+- [Septic Tank Grant Ireland: The Three Schemes, the 2026 Forms, and How to Apply Through Your Council](https://septicgrants.ie/guides/septic-tank-grant-schemes-application-forms/)
+
+## County pages
+
+- [County Donegal](https://septicgrants.ie/counties/donegal/)
+- All 26 counties: [Carlow](https://septicgrants.ie/counties/carlow/), [Cavan](https://septicgrants.ie/counties/cavan/), [Clare](https://septicgrants.ie/counties/clare/), [Cork](https://septicgrants.ie/counties/cork/), [Donegal](https://septicgrants.ie/counties/donegal/), [Dublin](https://septicgrants.ie/counties/dublin/), [Galway](https://septicgrants.ie/counties/galway/), [Kerry](https://septicgrants.ie/counties/kerry/), [Kildare](https://septicgrants.ie/counties/kildare/), [Kilkenny](https://septicgrants.ie/counties/kilkenny/), [Laois](https://septicgrants.ie/counties/laois/), [Leitrim](https://septicgrants.ie/counties/leitrim/), [Limerick](https://septicgrants.ie/counties/limerick/), [Longford](https://septicgrants.ie/counties/longford/), [Louth](https://septicgrants.ie/counties/louth/), [Mayo](https://septicgrants.ie/counties/mayo/), [Meath](https://septicgrants.ie/counties/meath/), [Monaghan](https://septicgrants.ie/counties/monaghan/), [Offaly](https://septicgrants.ie/counties/offaly/), [Roscommon](https://septicgrants.ie/counties/roscommon/), [Sligo](https://septicgrants.ie/counties/sligo/), [Tipperary](https://septicgrants.ie/counties/tipperary/), [Waterford](https://septicgrants.ie/counties/waterford/), [Westmeath](https://septicgrants.ie/counties/westmeath/), [Wexford](https://septicgrants.ie/counties/wexford/), [Wicklow](https://septicgrants.ie/counties/wicklow/)
+
+## Sources
+
+- [Department of Housing, NIP grant Terms and Conditions 2026 (PDF)](https://assets.gov.ie/static/documents/09fe3ad4/Domestic_Wastewater_Treatment_Systems_Grant_-_NIP__-_T_and_C_2026_EV.pdf)
+- [Department of Housing, Areas for Action grant Terms and Conditions 2026 (PDF)](https://www.sdcc.ie/en/services/environment/water-quality/septic-tanks/domestic-wastewater-treatment-systems-grants-areas_for_action-t-and-c-2026-ev.pdf)
+- [Department of Housing, HSOCA grant Terms and Conditions 2026 (PDF)](https://www.sdcc.ie/en/services/environment/water-quality/septic-tanks/domestic-wastewater-treatment-systems-grant-hsoca-t-and-c-2026-ev.pdf)
+- [EPA, Domestic Waste Water Treatment System Inspections 2025 (PDF)](https://www.epa.ie/publications/compliance--enforcement/waste-water/EPA-Domestic-Waste-Water-Treatment-Systems-Inspections-2025.pdf)
+- [EPA, Inspections & repair](https://www.epa.ie/environment-and-you/waste-water/inspections--repair/)
+- [Citizens Information, domestic waste water treatment systems](https://www.citizensinformation.ie/en/housing/water-and-coasts/domestic-wastewater-treatment/)
+- [Protect Our Water (registration)](https://www.protectourwater.ie/)
+- [S.I. No. 452 of 2026](https://www.irishstatutebook.ie/2026/en/si/0452.html)
+
+## Contact
+
+- Phone: +353 86 241 6230 (086 241 6230)
+- WhatsApp: https://wa.me/353862416230
+- [Privacy notice](https://septicgrants.ie/privacy/)

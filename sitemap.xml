@@ -2,6 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://septicgrants.ie/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://septicgrants.ie/privacy/</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://septicgrants.ie/guides/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://septicgrants.ie/guides/failed-septic-tank-inspection-advisory-notice/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://septicgrants.ie/guides/septic-tank-replacement-cost-ireland/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://septicgrants.ie/guides/septic-tank-grant-schemes-application-forms/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://septicgrants.ie/counties/carlow/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://septicgrants.ie/counties/cavan/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://septicgrants.ie/counties/clare/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
