@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | septicgrants.ie</title>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <main class="section">
+    <div class="wrap">
+      <h1>Page not found</h1>
+      <p><a id="home-link" href="./">Back to the septic grant guide</a></p>
+    </div>
+  </main>
+  <script>
+    var base = location.hostname.endsWith("github.io") ? "/septicgrants-ie/" : "/";
+    document.getElementById("home-link").href = base;
+    document.querySelector("link[rel=stylesheet]").href = base + "assets/site.css";
+  </script>
+</body>
+</html>
