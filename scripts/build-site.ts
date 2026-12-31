@@ -66,6 +66,8 @@ function layout(options: {
         <a href="${p}#counties">Counties</a>
         <a href="${p}#faq">Questions</a>
         <a href="${p}#checker">Check your route</a>
+        <a class="nav-phone" href="tel:+353862416230">086 241 6230</a>
+        <a class="nav-whatsapp" href="https://wa.me/353862416230?text=Hi%2C%20I%27d%20like%20to%20check%20my%20septic%20tank%20grant%20eligibility" target="_blank" rel="noopener">WhatsApp</a>
       </nav>
     </div>
   </header>
@@ -74,7 +76,7 @@ function layout(options: {
     <div class="wrap">
       <p>Independent Irish guide &amp; installer matching. Not affiliated with the EPA, the Department of Housing, or any local authority. Your council decides the grant.</p>
       <p>Grant figures follow the Department of Housing, Local Government and Heritage terms for 2026, and the EPA inspection pages. Estimates here are a guide only. They are not a grant offer, a site assessment, or a quotation.</p>
-      <p><a href="${p}privacy/">Privacy</a> · <a href="${p}#faq">Questions</a> · <a href="${p}counties/donegal/">County Donegal</a></p>
+      <p><a href="${p}privacy/">Privacy</a> · <a href="${p}#faq">Questions</a> · <a href="${p}counties/donegal/">County Donegal</a> · <a href="tel:+353862416230">Call 086 241 6230</a> · <a href="https://wa.me/353862416230?text=Hi%2C%20I%27d%20like%20to%20check%20my%20septic%20tank%20grant%20eligibility" target="_blank" rel="noopener">WhatsApp (+353 86 241 6230)</a></p>
     </div>
   </footer>
   <script type="module" src="${p}assets/checker.js"></script>
@@ -85,7 +87,7 @@ function layout(options: {
 
 function checkerMount(depth: number, county = ""): string {
   const p = prefix(depth);
-  return `<div id="checker" data-county="${escapeHtml(county)}" data-privacy-href="${p}privacy/"></div>`;
+  return `<div id="checker" data-county="${escapeHtml(county)}" data-privacy-href="${p}privacy/"></div><div class="direct-contact"><p><strong>Prefer to talk or send a photo of your council letter?</strong> Call <a href="tel:+353862416230">086 241 6230</a> or <a class="whatsapp-link" href="https://wa.me/353862416230?text=Hi%2C%20I%27d%20like%20to%20check%20my%20septic%20tank%20grant%20eligibility" target="_blank" rel="noopener">message us on WhatsApp (+353 86 241 6230)</a>.</p></div>`;
 }
 
 function notice(): string {
