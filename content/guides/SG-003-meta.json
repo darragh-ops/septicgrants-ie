@@ -1,0 +1,52 @@
+{
+  "id": "SG-003",
+  "slug": "/guides/septic-tank-grant-schemes-application-forms/",
+  "h1": "Septic Tank Grant Ireland: The Three Schemes, the 2026 Forms, and How to Apply Through Your Council",
+  "title_tag": "Septic Tank Grant Ireland: Three Schemes, 2026 Forms, How to Apply",
+  "meta_description": "The three Irish septic tank grant schemes: National Inspection Plan, Areas for Action and high-status catchments, with the 2026 form names and council steps.",
+  "target_queries": [
+    "septic tank grants ireland",
+    "septic tank grant application form",
+    "grants for septic tanks"
+  ],
+  "sources": [
+    {
+      "title": "Department of Housing, NIP grant Terms and Conditions 2026 (PDF)",
+      "url": "https://assets.gov.ie/static/documents/09fe3ad4/Domestic_Wastewater_Treatment_Systems_Grant_-_NIP__-_T_and_C_2026_EV.pdf"
+    },
+    {
+      "title": "Department of Housing, Areas for Action grant Terms and Conditions 2026 (PDF)",
+      "url": "https://www.sdcc.ie/en/services/environment/water-quality/septic-tanks/domestic-wastewater-treatment-systems-grants-areas_for_action-t-and-c-2026-ev.pdf"
+    },
+    {
+      "title": "Department of Housing, HSOCA grant Terms and Conditions 2026 (PDF)",
+      "url": "https://www.sdcc.ie/en/services/environment/water-quality/septic-tanks/domestic-wastewater-treatment-systems-grant-hsoca-t-and-c-2026-ev.pdf"
+    },
+    {
+      "title": "S.I. No. 452 of 2026",
+      "url": "https://www.irishstatutebook.ie/2026/en/si/0452.html"
+    },
+    {
+      "title": "Citizens Information, Septic tanks and other domestic waste water treatment systems",
+      "url": "https://www.citizensinformation.ie/en/housing/water-and-coasts/domestic-wastewater-treatment/"
+    },
+    {
+      "title": "EPA, Inspections & repair",
+      "url": "https://www.epa.ie/environment-and-you/waste-water/inspections--repair/"
+    },
+    {
+      "title": "High Status Objective Catchment Area map",
+      "url": "https://storymaps.arcgis.com/stories/5eaae1b83cf84197b1f184a5ef7c2696"
+    }
+  ],
+  "word_count": 1913,
+  "sources_count": 7,
+  "schema_types": [
+    "Article",
+    "FAQPage",
+    "BreadcrumbList"
+  ],
+  "status": "unpublished_draft",
+  "site": "septicgrants.ie",
+  "drafted": "2026-12-31"
+}

@@ -1,0 +1,44 @@
+{
+  "id": "SG-001",
+  "slug": "/guides/failed-septic-tank-inspection-advisory-notice/",
+  "h1": "Failed a Septic Tank Inspection in Ireland? What Your Advisory Notice Means, the Deadline, and How the Grant Works",
+  "title_tag": "Failed Septic Tank Inspection Ireland: Advisory Notice and Grant",
+  "meta_description": "Failed a septic tank inspection in Ireland? What the Advisory Notice says, the deadline, re-inspection (€20), and how the 85% grant up to €12,000 works.",
+  "target_queries": [
+    "failed septic tank inspection ireland advisory notice",
+    "septic tank advisory notice",
+    "failed septic tank inspection what happens next"
+  ],
+  "sources": [
+    {
+      "title": "EPA, Inspections & repair",
+      "url": "https://www.epa.ie/environment-and-you/waste-water/inspections--repair/"
+    },
+    {
+      "title": "EPA, Domestic Waste Water Treatment System Inspections 2025 (PDF)",
+      "url": "https://www.epa.ie/publications/compliance--enforcement/waste-water/EPA-Domestic-Waste-Water-Treatment-Systems-Inspections-2025.pdf"
+    },
+    {
+      "title": "Department of Housing, NIP grant Terms and Conditions 2026 (PDF)",
+      "url": "https://assets.gov.ie/static/documents/09fe3ad4/Domestic_Wastewater_Treatment_Systems_Grant_-_NIP__-_T_and_C_2026_EV.pdf"
+    },
+    {
+      "title": "Citizens Information, Septic tanks and other domestic waste water treatment systems",
+      "url": "https://www.citizensinformation.ie/en/housing/water-and-coasts/domestic-wastewater-treatment/"
+    },
+    {
+      "title": "EPA, Remediation and replacement of DWWTS (PDF)",
+      "url": "https://www.epa.ie/publications/compliance--enforcement/waste-water/Remediation_DWWTS_April-2021.pdf"
+    }
+  ],
+  "word_count": 1982,
+  "sources_count": 5,
+  "schema_types": [
+    "Article",
+    "FAQPage",
+    "BreadcrumbList"
+  ],
+  "status": "unpublished_draft",
+  "site": "septicgrants.ie",
+  "drafted": "2026-12-31"
+}

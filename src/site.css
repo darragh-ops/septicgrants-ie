@@ -492,3 +492,76 @@ table.data tr:last-child td { border-bottom: 0; }
 .direct-contact a {
   font-weight: 600;
 }
+
+.breadcrumbs {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin: 0 0 0.8rem;
+}
+
+.breadcrumbs a { color: var(--forest); }
+
+.guide-wrap { max-width: 780px; }
+
+.guide-meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 0.6rem;
+}
+
+.guide-body { padding-bottom: 2.4rem; }
+
+.guide-body h2 {
+  margin-top: 2rem;
+}
+
+.guide-body h3 { margin-top: 1.4rem; }
+
+.guide-body p,
+.guide-list { max-width: 72ch; }
+
+.guide-list { padding-left: 1.25rem; }
+
+.guide-list li { margin: 0.35rem 0; }
+
+.guide-body .callout { margin: 1.2rem 0; }
+
+.guide-sources, .guide-related { margin-top: 1.6rem; }
+
+.guide-sources ol { padding-left: 1.25rem; }
+
+.guide-cards {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.guide-cards li {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--forest);
+  padding: 0.9rem 1rem;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.guide-cards strong {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.guide-cards span { color: var(--muted); }
+
+.county-inspections {
+  margin: 1rem 0;
+  padding: 0.9rem 1.1rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+
+.county-inspections h2 { margin-top: 0; font-size: 1.35rem; }
+
+.fine { color: var(--muted); font-size: 0.92rem; }

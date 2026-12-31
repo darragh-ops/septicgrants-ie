@@ -2,6 +2,8 @@ import { copyFile, mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { COUNTIES, COUNTY_COUNCILS, COUNTY_NOTES, countySlug } from "../src/lib/counties";
 import { FAQS } from "../src/lib/faq";
+import { loadGuides, type Guide } from "./guides";
+import { COUNTY_INSPECTIONS, EPA_2025_REPORT_URL } from "../src/lib/county-inspections";
 
 const dist = "dist";
 const site = "https://septicgrants.ie";
@@ -24,7 +26,8 @@ function layout(options: {
   description: string;
   canonical: string;
   body: string;
-  jsonLd?: string;
+  jsonLd?: string | string[];
+  ogType?: "website" | "article";
 }): string {
   const p = prefix(options.depth);
   return `<!DOCTYPE html>
@@ -43,7 +46,7 @@ function layout(options: {
   <meta property="og:title" content="${escapeHtml(options.title)}">
   <meta property="og:description" content="${escapeHtml(options.description)}">
   <meta property="og:url" content="${escapeHtml(options.canonical)}">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="${options.ogType ?? "website"}">
   <meta property="og:locale" content="en_IE">
   <meta property="og:site_name" content="septicgrants.ie">
   <meta property="og:image" content="${site}/og.jpg">
@@ -51,7 +54,9 @@ function layout(options: {
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  ${options.jsonLd ? `<script type="application/ld+json">${options.jsonLd}</script>` : ""}
+  ${(Array.isArray(options.jsonLd) ? options.jsonLd : options.jsonLd ? [options.jsonLd] : [])
+    .map((block) => `<script type="application/ld+json">${block}</script>`)
+    .join("\n  ")}
 </head>
 <body>
   <header class="site-header">
@@ -64,6 +69,7 @@ function layout(options: {
         <a href="${p}#grant">The grant</a>
         <a href="${p}#costs">Costs</a>
         <a href="${p}#counties">Counties</a>
+        <a href="${p}guides/">Guides</a>
         <a href="${p}#faq">Questions</a>
         <a href="${p}#checker">Check your route</a>
         <a class="nav-phone" href="tel:+353862416230">086 241 6230</a>
@@ -76,7 +82,7 @@ function layout(options: {
     <div class="wrap">
       <p>Independent Irish guide &amp; installer matching. Not affiliated with the EPA, the Department of Housing, or any local authority. Your council decides the grant.</p>
       <p>Grant figures follow the Department of Housing, Local Government and Heritage terms for 2026, and the EPA inspection pages. Estimates here are a guide only. They are not a grant offer, a site assessment, or a quotation.</p>
-      <p><a href="${p}privacy/">Privacy</a> · <a href="${p}#faq">Questions</a> · <a href="${p}counties/donegal/">County Donegal</a> · <a href="tel:+353862416230">Call 086 241 6230</a> · <a href="https://wa.me/353862416230?text=Hi%2C%20I%27d%20like%20to%20check%20my%20septic%20tank%20grant%20eligibility" target="_blank" rel="noopener">WhatsApp (+353 86 241 6230)</a></p>
+      <p><a href="${p}privacy/">Privacy</a> · <a href="${p}guides/">Guides</a> · <a href="${p}#faq">Questions</a> · <a href="${p}counties/donegal/">County Donegal</a> · <a href="tel:+353862416230">Call 086 241 6230</a> · <a href="https://wa.me/353862416230?text=Hi%2C%20I%27d%20like%20to%20check%20my%20septic%20tank%20grant%20eligibility" target="_blank" rel="noopener">WhatsApp (+353 86 241 6230)</a></p>
     </div>
   </footer>
   <script type="module" src="${p}assets/checker.js"></script>
@@ -95,6 +101,34 @@ function notice(): string {
 }
 
 function homePage(): string {
+  const orgJson = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${site}/#organization`,
+    name: "septicgrants.ie",
+    url: `${site}/`,
+    logo: `${site}/icon.svg`,
+    description:
+      "Independent Irish guide to septic tank grants (domestic waste water treatment system grants): the three 2026 routes, costs and county information, with installer matching.",
+    telephone: "+353 86 241 6230",
+    areaServed: { "@type": "Country", name: "Ireland" },
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: "+353 86 241 6230",
+      contactType: "customer service",
+      areaServed: "IE",
+      availableLanguage: ["en"],
+    },
+  });
+  const websiteJson = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${site}/#website`,
+    name: "septicgrants.ie",
+    url: `${site}/`,
+    inLanguage: "en-IE",
+    publisher: { "@id": `${site}/#organization` },
+  });
   const faqJson = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -176,18 +210,18 @@ function homePage(): string {
       <div class="wrap split">
         <div>
           <h2>What the work usually costs</h2>
-          <p class="lede">These are indicative 2026 ranges for a typical rural house, including VAT. Ground, rock, access and the site assessment move the price more than the tank itself. They are not quotations.</p>
+          <p class="lede">There is no official national price list. The ranges below are guide prices published by Irish contractors for replacing a septic tank, so treat them as a starting point, not a quotation. The ground, access and the system the site needs move the price more than the tank itself.</p>
           <div class="table-wrap">
             <table class="data">
-              <thead><tr><th>Work</th><th>Typical cost</th></tr></thead>
+              <thead><tr><th>Source</th><th>Published guide price</th></tr></thead>
               <tbody>
-                <tr><td>Septic tank replacement, with percolation area</td><td>€7,000–€12,000, and €15,000+ on difficult sites</td></tr>
-                <tr><td>Packaged biological treatment plant</td><td>€8,000–€15,000 installed</td></tr>
-                <tr><td>Percolation area or polishing filter</td><td>€4,000–€9,000</td></tr>
-                <tr><td>Site suitability assessment</td><td>€400–€900</td></tr>
+                <tr><td><a href="https://drainflow.ie/how-much-does-a-new-septic-tank-cost-in-ireland/" target="_blank" rel="noopener">Drainflow</a></td><td>€7,000–€14,000 typical; €15,000+ for complicated installations</td></tr>
+                <tr><td><a href="https://drainservice.ie/septic-tank-replacement-cost-ireland/" target="_blank" rel="noopener">Drain Away, 2026 guide</a></td><td>€6,000–€15,000+ overall; €8,000–€11,000 for an average domestic replacement</td></tr>
+                <tr><td><a href="https://sepcon.ie/septic-tank-upgrading/" target="_blank" rel="noopener">Sepcon</a> (excluding VAT)</td><td>€7,000–€9,000 for a 3-bed on excellent soil, up to €11,500–€17,500 for a 6-bed on poor soil with restricted access</td></tr>
               </tbody>
             </table>
           </div>
+          <p>Slow ground, a failed percolation test or poor access can mean a treatment plant, a raised percolation area or another engineered option, which usually costs more. For the full breakdown, see our guide to <a href="guides/septic-tank-replacement-cost-ireland/">septic tank replacement costs in Ireland</a>.</p>
           <p class="callout">If approved works cost €10,000, 85% is €8,500 and you pay €1,500. If approved works cost €16,000, 85% would be €13,600, but the grant stops at €12,000, so you pay €4,000. The cap is reached at about €14,118 of approved cost.</p>
         </div>
         <figure class="photo">
@@ -224,6 +258,19 @@ function homePage(): string {
       </div>
     </section>
 
+    <section class="section" id="guides">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Guides for homeowners</h2>
+          <p class="lede">Longer, sourced guides on the questions that come up after a council letter arrives.</p>
+        </div>
+        <ul class="guide-cards">${GUIDES.map(
+          (guide) => `<li><a href="guides/${guide.path}/"><strong>${escapeHtml(guide.h1)}</strong></a><span>${escapeHtml(guide.meta_description)}</span></li>`,
+        ).join("")}</ul>
+        <p><a href="guides/">See all guides</a></p>
+      </div>
+    </section>
+
     <section class="section faq" id="faq">
       <div class="wrap">
         <div class="section-head"><h2>Questions homeowners actually ask</h2></div>
@@ -239,7 +286,34 @@ function homePage(): string {
       "Plain-English guide to Ireland’s septic tank grants: 85% of approved costs, up to €12,000. Check which route may fit, and ask for local quotes if you want them.",
     canonical: `${site}/`,
     body,
-    jsonLd: faqJson,
+    jsonLd: [orgJson, websiteJson, faqJson],
+  });
+}
+
+function inspectionNote(county: (typeof COUNTIES)[number]): string {
+  const rows = COUNTY_INSPECTIONS[county];
+  if (!rows.length) return "";
+  const sentences = rows.map((row) => {
+    const small = row.completed <= 20 ? " That is a small number of inspections, so treat the rate with care." : "";
+    return `In 2025, ${escapeHtml(row.authority)} completed ${row.completed} ${row.completed === 1 ? "inspection" : "inspections"} under the National Inspection Plan, and ${row.failureRate} of those systems failed.${small}`;
+  });
+  return `<div class="county-inspections">
+          <h2>Council inspections in 2025</h2>
+          <p>${sentences.join(" ")} Inspections are aimed at higher-risk sites, so a failure rate is not the share of every tank in the county.</p>
+          <p class="fine">Source: <a href="${EPA_2025_REPORT_URL}" target="_blank" rel="noopener">EPA, Domestic Waste Water Treatment System Inspections 2025</a>, Table 1.</p>
+        </div>`;
+}
+
+function breadcrumbJson(items: { name: string; url: string }[]): string {
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: item.url,
+    })),
   });
 }
 
@@ -269,14 +343,15 @@ function countyPage(county: (typeof COUNTIES)[number]): string {
           <div>
             <h1>Septic tank grants in County ${escapeHtml(county)}</h1>
             <p class="lede">${escapeHtml(COUNTY_NOTES[county])}</p>
-            <p class="lede">The schemes are the same nationwide: 85% of the approved cost, up to €12,000. ${escapeHtml(COUNTY_COUNCILS[county])} handles applications for this area.</p>
+            <p class="lede">The schemes are the same nationwide: 85% of the approved cost, up to €12,000. ${escapeHtml(COUNTY_COUNCILS[county])} ${county === "Cork" || county === "Dublin" ? "handle" : "handles"} applications for this area.</p>
           </div>
           ${checkerMount(2, county)}
         </div>
       </div>
       <div class="wrap county-notes">
         ${notes}
-        <p><a href="../../#grant">How the three grant routes work</a></p>
+        ${county === "Donegal" ? "" : inspectionNote(county)}
+        <p><a href="../../#grant">How the three grant routes work</a> · <a href="../../guides/">Septic tank grant guides</a> · <a href="../../guides/failed-septic-tank-inspection-advisory-notice/">Failed a septic tank inspection?</a></p>
       </div>
     </section>
   </main>`;
@@ -284,6 +359,11 @@ function countyPage(county: (typeof COUNTIES)[number]): string {
   return layout({
     depth: 2,
     title: `Septic Tank Grants in County ${county} | septicgrants.ie`,
+    jsonLd: breadcrumbJson([
+      { name: "Home", url: `${site}/` },
+      { name: "Counties", url: `${site}/#counties` },
+      { name: `County ${county}`, url: `${site}/counties/${countySlug(county)}/` },
+    ]),
     description: `Plain guide to septic tank grants in County ${county}. Where a grant is awarded, it covers 85% of approved costs, up to €12,000. The council decides.`,
     canonical: `${site}/counties/${countySlug(county)}/`,
     body,
@@ -344,6 +424,154 @@ function notFoundPage(): string {
 `;
 }
 
+
+const GUIDES: Guide[] = loadGuides(0);
+const GUIDES_AT_DEPTH_1: Guide[] = loadGuides(1);
+const GUIDES_AT_DEPTH_2: Guide[] = loadGuides(2);
+
+function formatDate(iso: string): string {
+  const date = new Date(iso + "T12:00:00Z");
+  return date.toLocaleDateString("en-IE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+}
+
+function guidesIndexPage(): string {
+  const cards = GUIDES_AT_DEPTH_1.map(
+    (guide) => `<li>
+          <a href="${guide.path}/"><strong>${escapeHtml(guide.h1)}</strong></a>
+          <span>${escapeHtml(guide.meta_description)}</span>
+        </li>`,
+  ).join("");
+  const body = `
+  <main>
+    ${notice()}
+    <section class="page-hero">
+      <div class="wrap guide-wrap">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Home</a> <span aria-hidden="true">/</span> <span>Guides</span></nav>
+        <h1>Septic tank grant guides</h1>
+        <p class="lede">Plain, sourced guides to septic tank grants in Ireland: what a failed inspection means, what replacement costs, and how the three 2026 grant schemes and their forms work.</p>
+        <ul class="guide-cards">${cards}</ul>
+        <p>Not sure which route fits your house? Try the free <a href="../#checker">septic tank grant eligibility checker</a>.</p>
+        ${checkerContactOnly()}
+      </div>
+    </section>
+  </main>`;
+  return layout({
+    depth: 1,
+    title: "Septic Tank Grant Guides Ireland | septicgrants.ie",
+    description:
+      "Guides to septic tank grants in Ireland: failed inspections and Advisory Notices, replacement costs, and the three 2026 grant schemes and forms.",
+    canonical: `${site}/guides/`,
+    body,
+    jsonLd: [
+      breadcrumbJson([
+        { name: "Home", url: `${site}/` },
+        { name: "Guides", url: `${site}/guides/` },
+      ]),
+      JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: "Septic tank grant guides",
+        url: `${site}/guides/`,
+        inLanguage: "en-IE",
+        hasPart: GUIDES.map((guide) => ({
+          "@type": "Article",
+          headline: guide.h1,
+          url: `${site}/guides/${guide.path}/`,
+        })),
+      }),
+    ],
+  });
+}
+
+function checkerContactOnly(): string {
+  return `<div class="direct-contact"><p><strong>Prefer to talk or send a photo of your council letter?</strong> Call <a href="tel:+353862416230">086 241 6230</a> or <a class="whatsapp-link" href="https://wa.me/353862416230?text=Hi%2C%20I%27d%20like%20to%20check%20my%20septic%20tank%20grant%20eligibility" target="_blank" rel="noopener">message us on WhatsApp (+353 86 241 6230)</a>.</p></div>`;
+}
+
+function guidePage(guide: Guide): string {
+  const url = `${site}/guides/${guide.path}/`
+  const others = GUIDES_AT_DEPTH_2.filter((other) => other.id !== guide.id)
+    .map((other) => `<li><a href="../${other.path}/">${escapeHtml(other.h1)}</a></li>`)
+    .join("");
+  const sources = guide.sources
+    .map(
+      (source) =>
+        `<li><a href="${escapeHtml(source.url)}" target="_blank" rel="noopener">${escapeHtml(source.title)}</a></li>`,
+    )
+    .join("");
+  const published = guide.drafted || "2026-12-31";
+  const body = `
+  <main>
+    ${notice()}
+    <article class="guide">
+      <section class="page-hero">
+        <div class="wrap guide-wrap">
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Home</a> <span aria-hidden="true">/</span> <a href="../">Guides</a> <span aria-hidden="true">/</span> <span>${escapeHtml(guide.h1)}</span></nav>
+          <p class="step-label">Guide</p>
+          <h1>${escapeHtml(guide.h1)}</h1>
+          <p class="guide-meta">By septicgrants.ie · Published <time datetime="${published}">${formatDate(published)}</time> · ${guide.sources.length} sources</p>
+        </div>
+      </section>
+      <div class="wrap guide-wrap guide-body">
+        ${guide.html}
+        <section class="guide-sources">
+          <h2 id="sources">Sources</h2>
+          <ol>${sources}</ol>
+        </section>
+        ${checkerContactOnly()}
+        <section class="guide-related">
+          <h2 id="more-guides">More guides</h2>
+          <ul>${others}</ul>
+          <p><a href="../">All guides</a> · <a href="../../#checker">Check your grant route</a> · <a href="../../#counties">County pages</a></p>
+        </section>
+      </div>
+    </article>
+  </main>`;
+
+  const article = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: guide.h1,
+    description: guide.meta_description,
+    inLanguage: "en-IE",
+    datePublished: published,
+    dateModified: published,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    image: `${site}/og.jpg`,
+    author: { "@type": "Organization", name: "septicgrants.ie", url: `${site}/` },
+    publisher: { "@type": "Organization", name: "septicgrants.ie", url: `${site}/` },
+  });
+  const blocks = [
+    article,
+    breadcrumbJson([
+      { name: "Home", url: `${site}/` },
+      { name: "Guides", url: `${site}/guides/` },
+      { name: guide.h1, url },
+    ]),
+  ];
+  if (guide.faqs.length) {
+    blocks.push(
+      JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: guide.faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: { "@type": "Answer", text: faq.answer },
+        })),
+      }),
+    );
+  }
+  return layout({
+    depth: 2,
+    title: `${guide.title_tag} | septicgrants.ie`,
+    description: guide.meta_description,
+    canonical: url,
+    body,
+    ogType: "article",
+    jsonLd: blocks,
+  });
+}
+
 async function write(path: string, contents: string) {
   await mkdir(dirname(path), { recursive: true });
   await writeFile(path, contents);
@@ -361,12 +589,18 @@ await write(join(dist, "404.html"), notFoundPage());
 for (const county of COUNTIES) {
   await write(join(dist, "counties", countySlug(county), "index.html"), countyPage(county));
 }
+await write(join(dist, "guides", "index.html"), guidesIndexPage());
+for (const guide of GUIDES_AT_DEPTH_2) {
+  await write(join(dist, "guides", guide.path, "index.html"), guidePage(guide));
+}
 await write(
   join(dist, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${site}/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>${site}/privacy/</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>${site}/guides/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+${GUIDES.map((guide) => `  <url><loc>${site}/guides/${guide.path}/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>`).join("\n")}
 ${countyUrls}
 </urlset>
 `,
