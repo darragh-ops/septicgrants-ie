@@ -226,7 +226,7 @@ function homePage(): string {
       <div class="wrap ed-hero-grid">
         <div class="ed-hero-copy">
           <p class="eyebrow">Independent Irish septic grant guide · Updated January 2027</p>
-          <h1>How Ireland’s €12,000 septic tank grant actually works</h1>
+          <h1>How Ireland’s €12,000 septic tank grant actually works, and how you can get a fair price</h1>
           <p class="lede">If your council approves a grant, it pays 85% of the approved cost of repairing or replacing your septic tank, up to €12,000. The same rate and cap apply on all three schemes: after a failed council inspection, in an Area for Action, or in a high-status Blue Dot catchment.</p>
           <p class="lede">A faulty tank does not qualify on its own, and work started too early is not covered. This guide explains which scheme fits, what the work usually costs, and what you would pay yourself.</p>
           <ul class="jump">
