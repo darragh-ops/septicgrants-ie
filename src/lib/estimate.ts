@@ -11,7 +11,7 @@ export const SITUATIONS = [
   },
   {
     id: "unsure",
-    label: "Not sure yet — check my Eircode or area",
+    label: "Not sure yet, check my Eircode or area",
     detail: "I want someone to help me understand whether a grant stream might apply.",
   },
   {
@@ -42,7 +42,7 @@ export const SYSTEM_NEEDS = [
   },
   {
     id: "unsure",
-    label: "Not sure — I need a site assessment",
+    label: "Not sure, I need a site assessment",
     low: 8000,
     high: 15000,
   },
@@ -50,8 +50,8 @@ export const SYSTEM_NEEDS = [
 
 export const TIMELINES = [
   { id: "urgent", label: "Urgent" },
-  { id: "1_3_months", label: "1–3 months" },
-  { id: "3_6_months", label: "3–6 months" },
+  { id: "1_3_months", label: "1 to 3 months" },
+  { id: "3_6_months", label: "3 to 6 months" },
   { id: "researching", label: "Just researching" },
 ] as const;
 

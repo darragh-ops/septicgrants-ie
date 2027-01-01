@@ -15,7 +15,7 @@ const WORKS = [
     id: "replacement",
     label: "Full septic tank replacement",
     start: 10000,
-    hint: "Published Irish guide prices: roughly €7,000–€14,000, more on difficult sites.",
+    hint: "Published Irish guide prices: roughly €7,000 to €14,000, more on difficult sites.",
   },
   {
     id: "percolation",

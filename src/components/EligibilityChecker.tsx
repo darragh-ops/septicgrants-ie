@@ -117,7 +117,7 @@ export function EligibilityChecker({
       estimatedGrant:
         estimateNow.grantPath === "unlikely"
           ? "€0"
-          : `${formatEuro(estimateNow.grantLow)}–${formatEuro(estimateNow.grantHigh)}`,
+          : `${formatEuro(estimateNow.grantLow)} to ${formatEuro(estimateNow.grantHigh)}`,
       notes: parsed.data.notes,
       source: "septicgrants.ie",
       reference,
@@ -225,7 +225,7 @@ export function EligibilityChecker({
               >
                 <strong>{item.label}</strong>
                 <span>
-                  Typical Irish range {formatEuro(item.low)}–{formatEuro(item.high)}
+                  Typical Irish range {formatEuro(item.low)} to {formatEuro(item.high)}
                   {item.id === "unsure" || item.id === "replacement" ? "+" : ""}
                 </span>
               </button>
@@ -269,7 +269,7 @@ export function EligibilityChecker({
               <tr>
                 <th scope="row">Typical cost range</th>
                 <td>
-                  {formatEuro(estimate.costLow)}–{formatEuro(estimate.costHigh)}
+                  {formatEuro(estimate.costLow)} to {formatEuro(estimate.costHigh)}
                   {systemNeed === "replacement" || systemNeed === "unsure" ? "+" : ""}
                 </td>
               </tr>
@@ -282,7 +282,7 @@ export function EligibilityChecker({
                   <tr>
                     <th scope="row">Estimated homeowner cost</th>
                     <td>
-                      {formatEuro(estimate.privateBalanceLow)}–{formatEuro(estimate.privateBalanceHigh)}
+                      {formatEuro(estimate.privateBalanceLow)} to {formatEuro(estimate.privateBalanceHigh)}
                     </td>
                   </tr>
                 </>
@@ -295,13 +295,13 @@ export function EligibilityChecker({
                   <tr>
                     <th scope="row">Estimated grant</th>
                     <td>
-                      {formatEuro(estimate.grantLow)}–{formatEuro(estimate.grantHigh)}
+                      {formatEuro(estimate.grantLow)} to {formatEuro(estimate.grantHigh)}
                     </td>
                   </tr>
                   <tr>
                     <th scope="row">Estimated homeowner balance</th>
                     <td>
-                      {formatEuro(estimate.balanceLow)}–{formatEuro(estimate.balanceHigh)}
+                      {formatEuro(estimate.balanceLow)} to {formatEuro(estimate.balanceHigh)}
                     </td>
                   </tr>
                 </>

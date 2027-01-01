@@ -156,7 +156,7 @@ function StepTwoQuote({
         sourcePage +
         "). Situation: " +
         route +
-        ". Consent: yes — pass my details to one vetted local contractor.",
+        ". Consent: yes, pass my details to one vetted local contractor.",
       source: "septicgrants.ie (post-guide)",
       reference: ref,
     };
@@ -242,7 +242,7 @@ function StepTwoQuote({
       <label className="consent step2-consent">
         <input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} />
         <span>
-          Yes — pass my details to one vetted local contractor so they can contact me about a quote.{" "}
+          Yes, pass my details to one vetted local contractor so they can contact me about a quote.{" "}
           <a href={privacyHref}>Privacy</a>
         </span>
       </label>
