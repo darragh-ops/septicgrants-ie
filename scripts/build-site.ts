@@ -80,6 +80,7 @@ function layout(options: {
     <div class="wrap">
       <p>Independent Irish guide &amp; installer matching. Not affiliated with the EPA, the Department of Housing, or any local authority. Your council decides the grant.</p>
       <p>Grant figures follow the Department of Housing, Local Government and Heritage terms for 2026, and the EPA inspection pages. Estimates here are a guide only. They are not a grant offer, a site assessment, or a quotation.</p>
+      <p class="photo-credits">Photographs: thatched cottage in County Wicklow by Ridiculopathy (Wikimedia Commons, CC0); drain-field trenches by <a href="https://www.flickr.com/photos/cifraser/8587275723/" rel="noopener">cifraser1</a> (Flickr, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>); survey level and field technician by <a href="https://commons.wikimedia.org/wiki/File:Survey_level_and_field_technician.jpg" rel="noopener">Cvstr</a> (Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>). Cropped.</p>
       <p><a href="${p}privacy/">Privacy</a> · <a href="${p}guides/">Guides</a> · <a href="${p}guides/5-mistakes-septic-tank-grants-ireland-2027.pdf">Free 2027 checklist (PDF)</a> · <a href="${p}#faq">Questions</a> · <a href="${p}counties/donegal/">County Donegal</a> · <a href="tel:+353862416230">Call 086 241 6230</a> · <a href="https://wa.me/353862416230?text=Hi%2C%20I%27d%20like%20to%20check%20my%20septic%20tank%20grant%20eligibility" target="_blank" rel="noopener">WhatsApp (+353 86 241 6230)</a></p>
     </div>
   </footer>
@@ -172,7 +173,7 @@ function homePage(): string {
           <p class="ed-fine">Written from the Department of Housing’s scheme terms, the EPA’s 2025 inspection report and published Irish contractor prices. Not affiliated with the EPA, the Department or any council.</p>
         </div>
         <figure class="ed-hero-photo">
-          <img src="images/irish-rural-home-hero.jpg" alt="Whitewashed rural cottage behind a dry stone wall, with green hills under an overcast sky" width="1280" height="720" fetchpriority="high">
+          <img src="images/irish-rural-home-hero.jpg" alt="Thatched, whitewashed cottage on a grassy hillside in County Wicklow, Ireland" width="1600" height="1200" fetchpriority="high">
           <figcaption>Many rural homes in Ireland treat their own wastewater. The grant, where it applies, is for repair or replacement after the council confirms eligibility.</figcaption>
         </figure>
       </div>
@@ -262,8 +263,8 @@ function homePage(): string {
             <p class="callout">If approved works cost €10,000, 85% is €8,500 and you pay €1,500. If approved works cost €16,000, 85% would be €13,600, but the grant stops at €12,000, so you pay €4,000.</p>
           </div>
           <figure class="photo">
-            <img src="images/irish-percolation-install.jpg" alt="Yellow mini-excavator beside gravel-filled percolation trenches in a rural garden next to a dry stone wall" width="1152" height="864">
-            <figcaption>Gravel-lined percolation trenches installed to the EPA 2021 Code of Practice.</figcaption>
+            <img src="images/irish-percolation-install.jpg" alt="Red and white mini-excavator digging trenches for a new septic drain field in a rural yard" width="1024" height="768">
+            <figcaption>Trenches being dug for a new septic drain field. Excavation, stone and reinstatement are often where quotes differ.</figcaption>
           </figure>
         </div>
 
@@ -276,8 +277,8 @@ function homePage(): string {
 
         <div class="split split-top">
           <figure class="photo">
-            <img src="images/irish-site-assessment.jpg" alt="Site engineer in a high-visibility vest reviewing plans on a clipboard with a homeowner outside a farmhouse" width="1152" height="864">
-            <figcaption>A site walkthrough: reviewing the Advisory Notice and percolation layout before anyone prices the job.</figcaption>
+            <img src="images/irish-site-assessment.jpg" alt="Survey level on a yellow tripod in open rural grassland, with a field technician holding a survey staff in the distance" width="1600" height="1200">
+            <figcaption>Surveying the ground is part of a site suitability assessment, which should happen before anyone prices the job.</figcaption>
           </figure>
           <div>
             <h3>Where inspections failed most often</h3>
@@ -388,12 +389,12 @@ function countyPage(county: (typeof COUNTIES)[number]): string {
   const notes = donegal
     ? `<p>In 2025, Donegal County Council completed 126 inspections and 67% of those systems failed. Census 2022 recorded 33,731 Donegal households on an individual septic tank or another individual treatment system. The CSO counted 32,041 registered systems in Donegal in 2024.</p>
        <figure class="photo">
-         <img src="../../images/irish-site-assessment.jpg" alt="Site engineer in a high-visibility vest reviewing plans on a clipboard with a homeowner outside a farmhouse" width="1152" height="864">
-         <figcaption>A typical site suitability walkthrough: reviewing the Advisory Notice and percolation layout before applying to the county council.</figcaption>
+         <img src="../../images/irish-site-assessment.jpg" alt="Survey level on a yellow tripod in open rural grassland, with a field technician holding a survey staff in the distance" width="1600" height="1200">
+         <figcaption>Surveying the ground is part of a site suitability assessment, which should happen before applying to the county council.</figcaption>
        </figure>`
     : `<figure class="photo">
-         <img src="../../images/irish-percolation-install.jpg" alt="Yellow mini-excavator beside gravel-filled percolation trenches in a rural garden next to a dry stone wall" width="1152" height="864">
-         <figcaption>Gravel-lined percolation trenches installed to the EPA 2021 Code of Practice.</figcaption>
+         <img src="../../images/irish-percolation-install.jpg" alt="Red and white mini-excavator digging trenches for a new septic drain field in a rural yard" width="1024" height="768">
+         <figcaption>Trenches being dug for a new septic drain field. Excavation, stone and reinstatement are often where quotes differ.</figcaption>
        </figure>`;
 
   const body = `
@@ -402,7 +403,7 @@ function countyPage(county: (typeof COUNTIES)[number]): string {
     <section class="page-hero county-page">
       <div class="wrap">
         <figure class="hero-photo">
-          <img src="../../images/irish-rural-home-hero.jpg" alt="Whitewashed rural cottage behind a dry stone wall, with green hills under an overcast sky" width="1280" height="720">
+          <img src="../../images/irish-rural-home-hero.jpg" alt="Thatched, whitewashed cottage on a grassy hillside in County Wicklow, Ireland" width="1600" height="1200">
           <figcaption>Rural houses on private wastewater systems are spread across County ${escapeHtml(county)}, as they are across the rest of the Republic.</figcaption>
         </figure>
         <div class="hero-grid">
