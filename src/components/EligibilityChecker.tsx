@@ -9,6 +9,8 @@ import {
   TIMELINES,
   estimateFor,
   formatEuro,
+  isSituation,
+  isSystemNeed,
   priorityFor,
   situationLabel,
   systemNeedLabel,
@@ -55,6 +57,20 @@ export function EligibilityChecker({
     if (step === 1) return;
     document.getElementById("checker")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [step]);
+
+  // The grant estimator can pre-select the matching route and work, and carry the quote into the notes.
+  useEffect(() => {
+    function onPreset(event: Event) {
+      const detail = (event as CustomEvent<{ situation?: string; systemNeed?: string; notes?: string }>).detail ?? {};
+      if (detail.situation && isSituation(detail.situation)) setSituation(detail.situation);
+      if (detail.systemNeed && isSystemNeed(detail.systemNeed)) setSystemNeed(detail.systemNeed);
+      if (detail.notes) setNotes((current) => (current.trim() ? current : detail.notes || ""));
+      setStep(1);
+      setError("");
+    }
+    window.addEventListener("sg:preset", onPreset);
+    return () => window.removeEventListener("sg:preset", onPreset);
+  }, []);
 
   function next() {
     setError("");

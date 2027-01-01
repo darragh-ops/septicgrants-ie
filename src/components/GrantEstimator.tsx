@@ -53,6 +53,35 @@ export function GrantEstimator({ costGuideHref }: { costGuideHref: string }) {
   }, [quote, scheme]);
 
   const chosenWork = WORKS.find((item) => item.id === work)!;
+  const chosenScheme = SCHEMES.find((item) => item.id === scheme)!;
+
+  function bridgeToChecker() {
+    const situation = scheme === "nip" ? "epa_notice" : "priority_area";
+    const systemNeed =
+      work === "replacement" ? "replacement" : work === "percolation" ? "percolation" : work === "secondary" ? "biotreatment" : "unsure";
+    const notes =
+      "From the grant estimator: " +
+      chosenWork.label +
+      ", contractor quote about " +
+      formatEuro(quote) +
+      ", " +
+      chosenScheme.label +
+      " (" +
+      chosenScheme.detail +
+      "). Estimated grant " +
+      formatEuro(result.grant) +
+      ", estimated out-of-pocket " +
+      formatEuro(result.pay) +
+      ".";
+    window.dispatchEvent(
+      new CustomEvent("sg:preset", {
+        detail: { situation, systemNeed, notes },
+      }),
+    );
+    const checker = document.getElementById("checker");
+    checker?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (checker) history.replaceState(null, "", "#checker");
+  }
 
   return (
     <div className="est">
@@ -140,6 +169,11 @@ export function GrantEstimator({ costGuideHref }: { costGuideHref: string }) {
         <p className="est-note">Nothing you select here is sent anywhere.</p>
         <p className="est-link">
           <a href={costGuideHref}>Read the full Irish replacement cost guide →</a>
+        </p>
+        <p className="est-link est-bridge">
+          <button type="button" className="est-bridge-btn" onClick={bridgeToChecker}>
+            Want a written quote from one local contractor for this job? →
+          </button>
         </p>
       </div>
     </div>

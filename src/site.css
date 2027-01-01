@@ -662,3 +662,45 @@ table.data.schemes td:nth-child(4) { white-space: nowrap; font-weight: 600; colo
 
 table.data.schemes b.f { white-space: nowrap; font-weight: 600; }
 table.data.schemes td:nth-child(3) { min-width: 11.5rem; }
+
+/* Estimator bridge and optional post-PDF step 2 */
+.est-bridge { margin-top: 0.55rem; }
+.est-bridge-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+.est-bridge-btn:hover { color: #e7f0ea; }
+#checker { scroll-margin-top: 1.2rem; }
+.step2 {
+  margin-top: 1.15rem;
+  padding: 1rem 1.05rem 1.1rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.step2 h3 { margin: 0 0 0.45rem; font-size: 1.15rem; }
+.step2 p { margin: 0 0 0.7rem; }
+.step2-kicker {
+  margin: 0 0 0.35rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.step2-kept { font-size: 0.9rem; color: var(--muted); }
+.step2-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+.step2 .field { margin-top: 0.7rem; }
+.step2-consent { margin: 0.9rem 0 0.8rem; }
+.step2 .button { margin-top: 0.2rem; }
+@media (max-width: 700px) {
+  .step2-row { grid-template-columns: 1fr; }
+}
