@@ -63,7 +63,7 @@ function layout(options: {
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="${p || "./"}">
-        <strong>septicgrants.ie</strong>
+        <strong>septicgrants.ie <svg class="irish-flag" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 12" width="18" height="12" style="width:18px;height:12px;max-width:18px;max-height:12px;box-sizing:border-box;display:inline-block;vertical-align:middle;border-radius:2px;flex-shrink:0;margin-left:0.45em;border:1px solid rgba(16,35,37,0.16)" aria-hidden="true" focusable="false"><rect width="6" height="12" fill="#169B62"/><rect x="6" width="6" height="12" fill="#FFFFFF"/><rect x="12" width="6" height="12" fill="#FF883E"/></svg></strong>
         <span>A plain guide to septic tank grants in Ireland</span>
       </a>
       <nav class="site-nav" aria-label="Site">
