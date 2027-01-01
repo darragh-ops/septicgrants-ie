@@ -167,6 +167,8 @@ function homePage(): string {
           <p class="lede">A faulty tank does not qualify on its own, and work started too early is not covered. This guide explains which scheme fits, what the work usually costs, and what you would pay yourself.</p>
           <ul class="jump">
             <li><a href="#estimator">Estimate your grant</a></li>
+            <li><a href="#checker">Get a local contractor quote</a></li>
+            <li><a href="#guide">Free 5-mistakes PDF</a></li>
             <li><a href="#schemes">Compare the 3 schemes</a></li>
             <li><a href="guides/">Read the 2027 guides</a></li>
           </ul>
@@ -188,6 +190,79 @@ function homePage(): string {
         </div>
         <div id="grant-estimator" data-cost-guide="guides/septic-tank-replacement-cost-ireland/">
           <noscript><p>If approved works cost €10,000, 85% is €8,500 and you pay €1,500. The grant stops at €12,000, which is reached at about €14,118 of approved cost.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="section convert" id="next-step">
+      <div class="wrap">
+        <div class="section-head convert-head">
+          <p class="eyebrow">Next step</p>
+          <h2>Two clear ways to get a fair local price</h2>
+          <p class="lede">People lose thousands on septic work in two familiar ways: an inflated quote, or work the council later rejects because it was not done to the grant rules. A written quote from one contractor who knows the paperwork is the simplest way to avoid both.</p>
+        </div>
+        <div class="trust-grid">
+          <div class="trust-card">
+            <h3>Why a local introduction helps</h3>
+            <p>We put you in touch with one reputable local contractor, so you can compare a clear written quote before any work starts. Your council still decides the grant. We do not award grants.</p>
+          </div>
+          <div class="trust-card trust-card--note">
+            <h3>Why timing matters</h3>
+            <p>Council Advisory Notices carry strict remediation deadlines, and starting work before council confirmation can forfeit up to €12,000 in grant support. Qualified site assessors and installers also book out weeks ahead in rural counties.</p>
+          </div>
+        </div>
+        <div class="fit-grid">
+          <div class="fit-card fit-yes">
+            <h3>Who this is for</h3>
+            <p>Homeowners with a council Advisory Notice, homes in Areas for Action or Blue Dot catchments, or anyone needing a compliant percolation or system replacement quote at fair local rates.</p>
+          </div>
+          <div class="fit-card fit-no">
+            <h3>Who this is not for</h3>
+            <p>Anyone looking for a quick non-compliant patch-up, or just a routine €150–€250 tank empty. Emptying alone is not grant-eligible.</p>
+          </div>
+        </div>
+        <div class="choice-heads">
+          <p><strong>If you want a written quote:</strong> get matched with one reputable local contractor, with upfront written pricing so you don&rsquo;t get overcharged.</p>
+          <p><strong>If you are still researching:</strong> get the free 5-mistakes PDF unlocked instantly with just your email. No phone number is needed for the guide.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="check">
+      <div class="wrap split">
+        <div class="check-copy">
+          <p class="eyebrow">Local contractor introduction</p>
+          <h2>We&rsquo;ll put you in touch with the right local contractor — so you don&rsquo;t get overcharged</h2>
+          <p class="check-lead">Answer a few questions and leave your details. We introduce you to one reputable local contractor who knows the grant paperwork, so you can compare a clear written quote before any work starts.</p>
+          <ul class="value-list">
+            <li><strong>Reputable, grant-experienced contractors.</strong> Vetted, tax-cleared Irish specialists who know council grant paperwork and won&rsquo;t leave you with work the council rejects.</li>
+            <li><strong>Fair, transparent written quotes.</strong> Clear upfront pricing so you aren&rsquo;t overcharged or hit with surprise extras.</li>
+            <li><strong>One local match, zero spam.</strong> Your details go to one vetted contractor in your county, never sold to a list of callers.</li>
+          </ul>
+          <p>Your council still decides the grant. We do not award grants. The introduction is free, and there is no obligation to go ahead.</p>
+          <p class="check-contact">Rather talk, or send a photo of your council letter? Call <a href="tel:+353862416230">086 241 6230</a> or <a href="https://wa.me/353862416230?text=Hi%2C%20I%27d%20like%20to%20check%20my%20septic%20tank%20grant%20eligibility" target="_blank" rel="noopener">WhatsApp +353 86 241 6230</a>.</p>
+        </div>
+        <div id="checker" data-county="" data-privacy-href="privacy/" data-guide-href="guides/5-mistakes-septic-tank-grants-ireland-2027.pdf"></div>
+      </div>
+    </section>
+    <section class="section" id="guide">
+      <div class="wrap">
+        <div class="optin-card">
+          <div class="optin-cover">
+            <img src="images/guide-cover-5-mistakes.jpg" alt="Cover page of the 5 costly mistakes septic tank grant checklist" width="420" height="594">
+          </div>
+          <div class="optin-copy">
+            <p class="eyebrow">Free 2027 homeowner checklist (PDF)</p>
+            <h2>5 costly mistakes Irish homeowners make with septic tank grants</h2>
+            <ul class="optin-points">
+              <li>Starting works before the Advisory Notice or written council approval, and losing a grant of up to €12,000.</li>
+              <li>Comparing quotes without a site assessment and percolation value, then paying for a bigger system on slow ground.</li>
+              <li>Missing the six-month claim window or your Advisory Notice deadline, plus a printable 3-contractor quote worksheet.</li>
+            </ul>
+            <div id="guide-optin" data-base="" data-source-page="/#guide">
+              <noscript><p><a href="guides/5-mistakes-septic-tank-grants-ireland-2027.pdf">Download the PDF</a></p></noscript>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -302,28 +377,6 @@ function homePage(): string {
       </div>
     </section>
 
-    <section class="section" id="guide">
-      <div class="wrap">
-        <div class="optin-card">
-          <div class="optin-cover">
-            <img src="images/guide-cover-5-mistakes.jpg" alt="Cover page of the 5 costly mistakes septic tank grant checklist" width="420" height="594">
-          </div>
-          <div class="optin-copy">
-            <p class="eyebrow">Free 2027 homeowner checklist (PDF)</p>
-            <h2>5 costly mistakes Irish homeowners make with septic tank grants</h2>
-            <ul class="optin-points">
-              <li>Starting works before the Advisory Notice or written council approval, and losing a grant of up to €12,000.</li>
-              <li>Comparing quotes without a site assessment and percolation value, then paying for a bigger system on slow ground.</li>
-              <li>Missing the six-month claim window or your Advisory Notice deadline, plus a printable 3-contractor quote worksheet.</li>
-            </ul>
-            <div id="guide-optin" data-base="" data-source-page="/#guide">
-              <noscript><p><a href="guides/5-mistakes-septic-tank-grants-ireland-2027.pdf">Download the PDF</a></p></noscript>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="section faq" id="faq">
       <div class="wrap">
         <div class="section-head"><h2>Questions homeowners actually ask</h2></div>
@@ -331,23 +384,18 @@ function homePage(): string {
       </div>
     </section>
 
-    <section class="section section-alt" id="check">
-      <div class="wrap split">
-        <div class="check-copy">
-          <p class="eyebrow">Local contractor introduction</p>
-          <h2>We&rsquo;ll put you in touch with the right local contractor — so you don&rsquo;t get overcharged</h2>
-          <p class="check-lead">Answer a few questions and leave your details. We introduce you to one reputable local contractor who knows the grant paperwork, so you can compare a clear written quote before any work starts.</p>
-          <ul class="value-list">
-            <li><strong>Reputable, grant-experienced contractors.</strong> Vetted, tax-cleared Irish specialists who know council grant paperwork and won&rsquo;t leave you with work the council rejects.</li>
-            <li><strong>Fair, transparent written quotes.</strong> Clear upfront pricing so you aren&rsquo;t overcharged or hit with surprise extras.</li>
-            <li><strong>One local match, zero spam.</strong> Your details go to one vetted contractor in your county, never sold to a list of callers.</li>
-          </ul>
-          <p>Your council still decides the grant. We do not award grants. The introduction is free, and there is no obligation to go ahead.</p>
-          <p class="check-contact">Rather talk, or send a photo of your council letter? Call <a href="tel:+353862416230">086 241 6230</a> or <a href="https://wa.me/353862416230?text=Hi%2C%20I%27d%20like%20to%20check%20my%20septic%20tank%20grant%20eligibility" target="_blank" rel="noopener">WhatsApp +353 86 241 6230</a>.</p>
-        </div>
-        <div id="checker" data-county="" data-privacy-href="privacy/" data-guide-href="guides/5-mistakes-septic-tank-grants-ireland-2027.pdf"></div>
+    <section class="section final-cta" id="final-cta">
+      <div class="wrap final-cta-inner">
+        <p class="eyebrow">Before you go</p>
+        <h2>Get a clear written quote, or the free checklist</h2>
+        <p>If you want one reputable local contractor, start the short check. If you are still comparing, the 5-mistakes PDF is free and unlocks with your email.</p>
+        <p class="final-cta-links">
+          <a class="button" href="#checker">Get matched with one local contractor</a>
+          <a class="button secondary" href="#guide">Get the free 5-mistakes PDF</a>
+        </p>
       </div>
     </section>
+
   </main>`;
 
   return layout({
