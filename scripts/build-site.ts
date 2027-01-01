@@ -95,6 +95,70 @@ function checkerMount(depth: number, county = ""): string {
   return `<div id="checker" data-county="${escapeHtml(county)}" data-privacy-href="${p}privacy/" data-guide-href="${p}guides/5-mistakes-septic-tank-grants-ireland-2027.pdf"></div><div class="direct-contact"><p><strong>Prefer to talk or send a photo of your council letter?</strong> Call <a href="tel:+353862416230">086 241 6230</a> or <a class="whatsapp-link" href="https://wa.me/353862416230?text=Hi%2C%20I%27d%20like%20to%20check%20my%20septic%20tank%20grant%20eligibility" target="_blank" rel="noopener">message us on WhatsApp (+353 86 241 6230)</a>.</p></div>`;
 }
 
+const extIcon = `<svg class="src-ext" viewBox="0 0 16 16" width="12" height="12" style="width:12px;height:12px;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3.5H3.5v9h9v-3"/><path d="M9.5 3.5h3v3"/><path d="M12.5 3.5L7.5 8.5"/></svg>`;
+
+function whatHappensNext(): string {
+  const steps: [string, string][] = [
+    ["We review your county and letter (within 24 hours)", "We check your grant route, county council requirements, and job type so nothing gets missed."],
+    ["We confirm one vetted local specialist is available", "We contact one tax-cleared site assessor or NSAI-certified installer covering your county to confirm capacity."],
+    ["You get one clear written quote, zero spam", "That single local contractor reaches out directly with an itemised written quote. Your details are never sold to a list of callers."],
+  ];
+  return `<div class="happen" id="what-happens-next">
+          <p class="eyebrow">What happens after you submit</p>
+          <h3>From your details to one written quote, in three steps</h3>
+          <ol class="happen-steps">
+            ${steps.map(([t, d], i) => `<li class="happen-step"><span class="happen-num" aria-hidden="true">${i + 1}</span><div><strong>Step ${i + 1}: ${t}</strong><p>${d}</p></div></li>`).join("\n            ")}
+          </ol>
+        </div>`;
+}
+
+function officialSources(): string {
+  const links: [string, string][] = [
+    ["https://www.gov.ie/en/department-of-housing-local-government-and-heritage/publications/domestic-waste-water-treatment-systems-septic-tanks/", "gov.ie: Domestic waste water treatment systems (septic tanks)"],
+    ["https://assets.gov.ie/static/documents/09fe3ad4/Domestic_Wastewater_Treatment_Systems_Grant_-_NIP__-_T_and_C_2026_EV.pdf", "Department of Housing: 2026 grant terms and conditions (PDF)"],
+    ["https://www.epa.ie/publications/compliance--enforcement/waste-water/2021_CodeofPractice_Web.pdf", "EPA Code of Practice for Domestic Waste Water Treatment Systems (PDF)"],
+    ["https://www.citizensinformation.ie/en/housing/water-and-coasts/domestic-wastewater-treatment/", "Citizens Information: septic tank grants and registration"],
+    ["https://www.donegalcoco.ie/en/services/environment/pollution-control/septic-tank-grants-information/", "Donegal County Council: septic tank grants"],
+    ["https://www.galway.ie/en/environment/pollution-control/septic-tanks", "Galway County Council: septic tanks"],
+    ["https://www.wicklow.ie/Living/Services/Environment/Septic-Tanks", "Wicklow County Council: septic tanks"],
+  ];
+  return `<div class="sources-strip" id="official-sources">
+          <div class="sources-head">
+            <p class="eyebrow">Primary sources</p>
+            <h3>Verified against official Irish sources</h3>
+            <p>Grant amounts, scheme rules and technical standards on this site are checked against the official pages below. Each link opens in a new tab.</p>
+          </div>
+          <ul class="source-pills">
+            ${links.map(([href, label]) => `<li><a href="${href}" target="_blank" rel="noopener noreferrer">${label}${extIcon}</a></li>`).join("\n            ")}
+          </ul>
+        </div>`;
+}
+
+function coveragePanel(): string {
+  const roles: [string, string, string][] = [
+    ["1", "County-panel Site Suitability Assessors", "EPA 2021 T-tests, percolation testing and the site characterisation report your council asks for."],
+    ["2", "NSAI &amp; SR66 Certified System Installers", "Septic tank and treatment system replacement or upgrade, installed to the certified standard for grant sign-off."],
+    ["3", "Registered Percolation &amp; Groundworks Crews", "Percolation areas, polishing filters and the groundworks that go with a compliant system."],
+  ];
+  const regions: [string, string[]][] = [
+    ["West &amp; Northwest", ["Donegal", "Mayo", "Galway", "Sligo", "Leitrim", "Roscommon", "Clare"]],
+    ["East &amp; Midlands", ["Dublin", "Wicklow", "Kildare", "Meath", "Louth", "Wexford", "Carlow", "Kilkenny", "Laois", "Offaly", "Westmeath", "Longford", "Cavan", "Monaghan"]],
+    ["South &amp; Southwest", ["Cork", "Kerry", "Limerick", "Waterford", "Tipperary"]],
+  ];
+  return `<div class="coverage" id="who-we-match">
+          <p class="eyebrow">Coverage</p>
+          <h3>Who we match across Ireland</h3>
+          <p class="coverage-intro">Depending on your job, we reach out to one of three kinds of local specialist, in every county in the Republic.</p>
+          <ol class="role-grid">
+            ${roles.map(([n, t, d]) => `<li class="role-card"><span class="role-num" aria-hidden="true">${n}</span><strong>${t}</strong><p>${d}</p></li>`).join("\n            ")}
+          </ol>
+          <div class="region-grid">
+            ${regions.map(([name, list]) => `<div class="region"><p class="region-name">${name}</p><ul class="county-pills">${list.map((c) => `<li><a href="counties/${c.toLowerCase()}/">${c}</a></li>`).join("")}</ul></div>`).join("\n            ")}
+          </div>
+          <p class="coverage-note">Pick your county to see its 2025 council inspection figures and local grant notes.</p>
+        </div>`;
+}
+
 function notice(): string {
   return `<p class="notice"><span class="wrap" style="display:block">Independent Irish guide &amp; installer matching. Not affiliated with the EPA, the Department of Housing, or any local authority. Your council decides the grant.</span></p>`;
 }
@@ -245,6 +309,9 @@ function homePage(): string {
             <p>Anyone looking for a quick non-compliant patch-up, or just a routine €150 to €250 tank empty. Emptying alone is not grant-eligible.</p>
           </div>
         </div>
+        ${whatHappensNext()}
+        ${officialSources()}
+        ${coveragePanel()}
         <div class="choice-heads">
           <p><strong>If you want a written quote:</strong> get matched with one reputable local contractor, with upfront written pricing so you don&rsquo;t get overcharged.</p>
           <p><strong>If you are still researching:</strong> get the free 5-mistakes PDF unlocked instantly with just your email. No phone number is needed for the guide.</p>
@@ -272,9 +339,13 @@ function homePage(): string {
     <section class="section" id="guide">
       <div class="wrap">
         <div class="optin-card">
-          <div class="optin-cover">
-            <img src="images/guide-cover-5-mistakes.jpg" alt="Cover page of the 5 costly mistakes septic tank grant checklist" width="420" height="594">
-          </div>
+          <figure class="optin-cover pdf-preview">
+            <div class="pdf-stack">
+              <img class="pdf-page pdf-page-2" src="images/septic-guide-page-2.webp" alt="Page 2 of the guide, covering mistakes 1 to 3 on timing, the ground and deadlines" width="560" height="792">
+              <img class="pdf-page pdf-page-1" src="images/septic-guide-page-1.webp" alt="Page 1 of the 5 Costly Mistakes Irish Homeowners Make With Septic Tank Grants guide" width="560" height="792">
+            </div>
+            <figcaption>Preview of the 5-page 2027 Irish guide you unlock instantly</figcaption>
+          </figure>
           <div class="optin-copy">
             <p class="eyebrow">Free 2027 homeowner checklist (PDF)</p>
             <h2>5 costly mistakes Irish homeowners make with septic tank grants</h2>
