@@ -21,6 +21,41 @@ function doPost(e) {
   var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
   ensureHeader(sheet);
 
+  // PDF guide downloads (5 costly mistakes checklist). Logged, never passed to contractors.
+  if (data.leadType === "guide_download") {
+    sheet.appendRow([
+      new Date(),
+      "Guide download",
+      "",
+      "",
+      "",
+      cell(data.email),
+      cell(data.county),
+      "",
+      "PDF guide: 5 costly mistakes (not a contractor enquiry)",
+      "",
+      "",
+      "",
+      "Page: " + cell(data.sourcePage),
+      "septicgrants.ie (guide_download)",
+    ]);
+    MailApp.sendEmail({
+      to: NOTIFY_EMAIL,
+      subject: "Septic grants PDF download: " + (data.email || "no email") + (data.county ? " (" + data.county + ")" : ""),
+      body: [
+        "Someone downloaded the 5 costly mistakes PDF from septicgrants.ie.",
+        "",
+        "Lead type: guide_download",
+        "Email: " + (data.email || ""),
+        "County: " + (data.county || "not given"),
+        "Page: " + (data.sourcePage || ""),
+        "",
+        "Guide downloads are not passed to contractors.",
+      ].join("\n"),
+    });
+    return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+  }
+
   var row = [
     new Date(),
     cell(data.status || "New"),

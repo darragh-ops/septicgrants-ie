@@ -24,9 +24,11 @@ type Step = 1 | 2 | 3 | 4 | 5;
 export function EligibilityChecker({
   defaultCounty = "",
   privacyHref = "privacy/",
+  guideHref = "",
 }: {
   defaultCounty?: string;
   privacyHref?: string;
+  guideHref?: string;
 }) {
   const [step, setStep] = useState<Step>(1);
   const [situation, setSituation] = useState<SituationId | "">("");
@@ -376,6 +378,17 @@ export function EligibilityChecker({
             <li>If you want to proceed, we introduce a local engineer or installer for a site assessment.</li>
             <li>Any grant application stays with your City or County Council. We do not award grants.</li>
           </ol>
+          {guideHref ? (
+            <div className="confirm-guide">
+              <p>
+                <strong>While you wait:</strong> the free 2027 homeowner checklist covers the five mistakes that cost
+                people their grant, the council forms, and a 3-contractor quote worksheet.
+              </p>
+              <a className="button" href={guideHref} download>
+                Download the 5-mistakes PDF
+              </a>
+            </div>
+          ) : null}
         </div>
       ) : null}
 
