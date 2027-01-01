@@ -376,7 +376,7 @@ export function EligibilityChecker({
               Back
             </button>
             <button className="button" type="submit" disabled={submitting}>
-              {submitting ? "Sending…" : "Send my enquiry"}
+              {submitting ? "Sending…" : "Request a fair local quote"}
             </button>
           </div>
         </form>

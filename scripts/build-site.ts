@@ -323,8 +323,8 @@ function homePage(): string {
       <div class="wrap split">
         <div class="check-copy">
           <p class="eyebrow">Local contractor introduction</p>
-          <h2>We&rsquo;ll put you in touch with the right local contractor, so you don&rsquo;t get overcharged</h2>
-          <p class="check-lead">Answer a few questions and leave your details. We introduce you to one reputable local contractor who knows the grant paperwork, so you can compare a clear written quote before any work starts.</p>
+          <h2>Want a fair price for your septic tank replacement without getting overcharged?</h2>
+          <p class="check-lead">We work with a network of vetted, tax-cleared local Irish contractors at fair, affordable rates. Fill in your details below and we will put you in touch with one reputable contractor in your county for a clear written quote.</p>
           <ul class="value-list">
             <li><strong>Reputable, grant-experienced contractors.</strong> Vetted, tax-cleared Irish specialists who know council grant paperwork and won&rsquo;t leave you with work the council rejects.</li>
             <li><strong>Fair, transparent written quotes.</strong> Clear upfront pricing so you aren&rsquo;t overcharged or hit with surprise extras.</li>
