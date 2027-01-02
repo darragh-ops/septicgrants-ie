@@ -31,6 +31,7 @@ function layout(options: {
   ogType?: "website" | "article";
 }): string {
   const p = prefix(options.depth);
+  const pdfFloatHref = options.body.includes('id="guide"') ? "#guide" : `${p}#guide`;
   return `<!DOCTYPE html>
 <html lang="en-IE">
 <head>
@@ -84,6 +85,55 @@ function layout(options: {
       <p><a href="${p}privacy/">Privacy</a> · <a href="${p}guides/">Guides</a> · <a href="${p}guides/5-mistakes-septic-tank-grants-ireland-2027.pdf">Free 2027 checklist (PDF)</a> · <a href="${p}#faq">Questions</a> · <a href="${p}counties/donegal/">County Donegal</a> · <a href="tel:+353862416230">Call 086 241 6230</a> · <a href="https://wa.me/353862416230?text=Hi%2C%20I%27d%20like%20to%20check%20my%20septic%20tank%20grant%20eligibility" target="_blank" rel="noopener">WhatsApp (+353 86 241 6230)</a></p>
     </div>
   </footer>
+<aside class="pdf-float" id="pdf-float" data-target="guide" data-key="septicgrants-ie-pdf-bar-dismissed" aria-label="Free PDF guide" aria-hidden="true" inert>
+    <span class="pdf-float-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>FREE PDF</span>
+    <p class="pdf-float-text">5 costly mistakes Irish homeowners make with septic tank grants</p>
+    <a class="pdf-float-cta" href="${pdfFloatHref}">Get the free PDF</a>
+    <button type="button" class="pdf-float-close" aria-label="Dismiss banner"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </aside>
+  <script>
+  (function () {
+    var bar = document.getElementById("pdf-float");
+    if (!bar) return;
+    var key = bar.getAttribute("data-key");
+    var dismissed = false;
+    try { dismissed = sessionStorage.getItem(key) === "1"; } catch (e) {}
+    var target = document.getElementById(bar.getAttribute("data-target"));
+    var cardInView = false;
+    function update() {
+      var show = !dismissed && window.scrollY >= 420 && !cardInView;
+      bar.classList.toggle("is-visible", show);
+      bar.setAttribute("aria-hidden", show ? "false" : "true");
+      if (show) bar.removeAttribute("inert"); else bar.setAttribute("inert", "");
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    if (target && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        cardInView = entries[entries.length - 1].isIntersecting;
+        update();
+      }, { threshold: 0 }).observe(target);
+    }
+    bar.querySelector(".pdf-float-close").addEventListener("click", function () {
+      dismissed = true;
+      try { sessionStorage.setItem(key, "1"); } catch (e) {}
+      update();
+    });
+    bar.querySelector(".pdf-float-cta").addEventListener("click", function (event) {
+      if (!target) return;
+      event.preventDefault();
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      if (history.replaceState) history.replaceState(null, "", "#" + target.id);
+      var input = target.querySelector('input[type="email"]');
+      if (input && !input.value) {
+        var focusIt = function () { try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); } };
+        if (reduce) focusIt(); else window.setTimeout(focusIt, 700);
+      }
+    });
+    update();
+  })();
+  </script>
   <script type="module" src="${p}assets/checker.js"></script>
 </body>
 </html>
